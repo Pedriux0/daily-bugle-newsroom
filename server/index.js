@@ -7,8 +7,10 @@ const { registerRoutes } = require('./lib/routes');
 const app = express();
 
 // Behind nginx: use the visitor's address from X-Forwarded-For, so rate limits
-// and the candle counter see real visitors instead of one proxy address
-app.set('trust proxy', 1);
+// and the candle counter see real visitors instead of one proxy address.
+// Only nginx on this machine is trusted: anyone else could fake the header
+// and get around the limits
+app.set('trust proxy', 'loopback');
 const PORT = process.env.PORT || 3001;
 
 // ── Security middleware ────────────────────────────────────────────────
